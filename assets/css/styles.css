@@ -1,0 +1,132 @@
+/* Casca: produto fictício em três camadas.
+   Conceito: verde floresta profundo, osso e um único âmbar.
+   A garrafa é desenhada em canvas e se abre conforme o scroll. */
+
+:root {
+  --bg: #0f2a24;
+  --surface: #16382f;
+  --surface-2: #1d4639;
+  --bone: #e9efe8;
+  --muted: #9db5ab;
+  --line: #2f5648;
+  --amber: #ffb22e;
+  --on-amber: #11261f;
+
+  --font-display: "Pixelify Sans", "Courier New", monospace;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --max: 1240px;
+  --nav-h: 64px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--bone); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+canvas { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--amber); color: var(--on-amber); padding: 10px 16px; }
+.skip:focus { top: 12px; }
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.04; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; font: 600 1rem/1 var(--font-body); text-decoration: none; white-space: nowrap; border: 1px solid transparent; cursor: pointer; transition: transform .18s cubic-bezier(.16, 1, .3, 1), background-color .18s; }
+.btn--amber { background: var(--amber); color: var(--on-amber); }
+.btn--amber:hover { background: #ffc35f; }
+.btn:active { transform: translateY(1px); }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--nav-h); }
+.logo { font: 700 2rem/1 var(--font-display); text-decoration: none; }
+.nav__links { display: flex; gap: 36px; }
+.nav__links a { color: var(--muted); text-decoration: none; font-size: .9375rem; padding: 8px 0; border-bottom: 1px solid transparent; }
+.nav__links a:hover { color: var(--bone); border-color: var(--bone); }
+.bag { font: 500 .9375rem var(--font-mono); }
+.bag span { display: inline-block; min-width: 3ch; background: var(--amber); color: var(--on-amber); padding: 2px 8px; text-align: center; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 5vw, 80px); min-height: calc(100dvh - var(--nav-h)); padding-block: 40px; }
+.hero__copy { display: grid; gap: 28px; justify-items: start; }
+.hero .display { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .98; }
+.lead { max-width: 36ch; font-size: 1.25rem; color: var(--muted); }
+.hero__art { position: relative; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); min-height: 0; }
+#hero-flask { width: 100%; height: min(72dvh, 640px); touch-action: pan-y; }
+
+/* Cena em camadas */
+.scene { height: 440dvh; border-top: 1px solid var(--line); }
+.scene__pin { position: sticky; top: var(--nav-h); height: calc(100dvh - var(--nav-h)); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(16px, 3vw, 48px); align-items: center; padding-inline: var(--gutter) var(--gutter-r); max-width: var(--max); margin-inline: auto; width: 100%; }
+.scene__stage { display: grid; gap: 8px; align-content: center; min-width: 0; }
+.scene__h { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.04; max-width: 16ch; }
+#scene-flask { width: 100%; aspect-ratio: 9 / 7; max-height: 62dvh; }
+.layers { position: relative; display: grid; min-width: 0; }
+.layer { grid-area: 1 / 1; display: grid; gap: 10px; align-content: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); opacity: .0; transform: translateY(16px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.layer.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.layer h3 { font: 500 .875rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.layer__v { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; color: var(--amber); }
+.layer p:last-child { max-width: 34ch; color: var(--bone); }
+
+/* Escolha */
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding-block: clamp(72px, 10vw, 140px); }
+.pick__art { background: var(--surface); border: 1px solid var(--line); }
+#pick-flask { width: 100%; height: min(70dvh, 620px); }
+.pick__ui { display: grid; gap: 28px; align-content: center; }
+.group { display: grid; gap: 12px; }
+.label { font: 500 .875rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.label span { color: var(--bone); }
+.swatches, .sizes { display: flex; flex-wrap: wrap; gap: 12px; }
+.swatch { width: 52px; height: 52px; padding: 0; cursor: pointer; border: 1px solid var(--line); outline-offset: 4px; position: relative; }
+.swatch[aria-pressed="true"] { border: 2px solid var(--bone); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--amber); }
+.size { min-height: 48px; padding: 0 24px; font: 600 1rem var(--font-body); color: var(--bone); background: transparent; border: 1px solid var(--line); cursor: pointer; }
+.size[aria-pressed="true"] { background: var(--bone); color: var(--on-amber); border-color: var(--bone); }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.price { font-size: 2.4rem; line-height: 1; }
+.note { color: var(--muted); font-size: .9375rem; min-height: 1.6em; }
+
+/* Detalhes */
+.specs { display: grid; gap: 40px; padding-block: clamp(32px, 6vw, 80px) clamp(72px, 10vw, 140px); }
+.specs .h2 { max-width: 14ch; }
+.specs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.spec { padding: 28px; display: grid; gap: 12px; align-content: space-between; min-height: 260px; border: 1px solid var(--line); }
+.spec h3 { font: 500 .875rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+.spec__v { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; }
+.spec p:last-child { max-width: 34ch; }
+.spec--surface { background: var(--surface); }
+.spec--amber { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+.spec--bone { background: var(--bone); color: var(--on-amber); border-color: var(--bone); }
+
+.foot { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9375rem; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 900px) {
+  .nav__links { display: none; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 32px 56px; }
+  #hero-flask { height: 52dvh; }
+  .scene__pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 12px; }
+  .scene__h { font-size: 1.6rem; }
+  #scene-flask { max-height: 36dvh; }
+  .layer { padding: 18px; }
+  .layer__v { font-size: 2.4rem; }
+  .pick { grid-template-columns: minmax(0, 1fr); }
+  #pick-flask { height: 46dvh; }
+  .specs__grid { grid-template-columns: minmax(0, 1fr); }
+  .spec { min-height: 0; }
+}
+
+/* Sem animação: mostra as camadas como uma lista simples */
+.scene--static { height: auto; }
+.scene--static .scene__pin { position: static; height: auto; padding-block: 56px; }
+.scene--static .layers { gap: 12px; }
+.scene--static .layer { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .layer { transition: none; }
+}

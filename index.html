@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casca</title>
+  <meta name="description" content="Casca é uma garrafa térmica fictícia em três camadas, feita para praticar animação por scroll e interface de produto.">
+  <meta name="theme-color" content="#0f2a24">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="logo" href="#topo" aria-label="Casca, início">casca</a>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a href="#escolha">Cores</a></li>
+          <li><a href="#detalhes">Detalhes</a></li>
+        </ul>
+      </nav>
+      <p class="bag" aria-live="polite">Sacola <span id="bag-n">(0)</span></p>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero wrap" id="topo">
+      <div class="hero__copy">
+        <h1 class="display">Frio lá fora.<br>Calor aqui dentro.</h1>
+        <p class="lead">Casca é a garrafa térmica feita em três camadas para manter a bebida na temperatura certa o dia todo.</p>
+        <a class="btn btn--amber" href="#tecnologia">Conhecer a tecnologia</a>
+      </div>
+      <div class="hero__art">
+        <canvas id="hero-flask" role="img" aria-label="Garrafa térmica verde desenhada em canvas. Ela acompanha o movimento do mouse."></canvas>
+      </div>
+    </section>
+
+    <section class="scene" id="tecnologia" aria-labelledby="scene-t">
+      <div class="scene__pin">
+        <div class="scene__stage">
+          <h2 id="scene-t" class="display scene__h">Três camadas, uma só garrafa.</h2>
+          <canvas id="scene-flask" role="img" aria-label="Garrafa em vista aberta: casca externa, câmara de vácuo e núcleo de inox lado a lado. As camadas se separam conforme você rola a página."></canvas>
+        </div>
+        <ol class="layers" id="layers">
+          <li class="layer is-on" data-i="0">
+            <h3>Casca externa</h3>
+            <p class="layer__v display">2 mm</p>
+            <p>Aço com acabamento fosco. Aguenta queda de mochila e não risca com a chave.</p>
+          </li>
+          <li class="layer" data-i="1">
+            <h3>Câmara de vácuo</h3>
+            <p class="layer__v display">24 h</p>
+            <p>Sem ar entre as paredes, o calor não tem por onde escapar. A bebida segue quente o dia todo.</p>
+          </li>
+          <li class="layer" data-i="2">
+            <h3>Núcleo de inox</h3>
+            <p class="layer__v display">18/8</p>
+            <p>Inox de grau alimentício, sem gosto e sem cheiro. Lavável na máquina, inclusive a tampa.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pick wrap" id="escolha" aria-labelledby="pick-t">
+      <div class="pick__art">
+        <canvas id="pick-flask" role="img" aria-label="Garrafa na cor e no tamanho escolhidos"></canvas>
+      </div>
+      <div class="pick__ui">
+        <h2 id="pick-t" class="display h2">Escolha a sua</h2>
+
+        <div class="group" role="group" aria-labelledby="g-cor">
+          <h3 class="label" id="g-cor">Cor: <span id="cor-nome">Floresta</span></h3>
+          <div class="swatches" id="swatches"></div>
+        </div>
+
+        <div class="group" role="group" aria-labelledby="g-tam">
+          <h3 class="label" id="g-tam">Tamanho</h3>
+          <div class="sizes" id="sizes"></div>
+        </div>
+
+        <div class="buy">
+          <p class="price display" id="preco">R$ 189</p>
+          <button class="btn btn--amber" type="button" id="add">Adicionar à sacola</button>
+        </div>
+        <p class="note" id="status" role="status">Loja de demonstração: nada é cobrado nem enviado.</p>
+      </div>
+    </section>
+
+    <section class="specs wrap" id="detalhes" aria-labelledby="det-t">
+      <h2 id="det-t" class="display h2">Detalhes que contam</h2>
+      <div class="specs__grid">
+        <article class="spec spec--surface">
+          <h3>Capacidade</h3>
+          <p class="spec__v display">500 ou 750 ml</p>
+          <p>Cabe no porta-copos do carro e na lateral da mochila.</p>
+        </article>
+        <article class="spec spec--amber">
+          <h3>Peso vazia</h3>
+          <p class="spec__v display">390 g</p>
+          <p>Na versão de 500 ml. A de 750 ml pesa 480 g.</p>
+        </article>
+        <article class="spec spec--bone">
+          <h3>Tampa</h3>
+          <p class="spec__v display">Rosca dupla</p>
+          <p>Veda duas vezes e abre com uma mão só.</p>
+        </article>
+        <article class="spec spec--surface">
+          <h3>Garantia</h3>
+          <p class="spec__v display">5 anos</p>
+          <p>Cobre defeito de fabricação em qualquer camada.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Casca é um produto fictício. Feito por Gabriel Wiedenhoft para praticar animação e interface.</p>
+      <p><a href="https://github.com/Gabrielmachado01gg" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
